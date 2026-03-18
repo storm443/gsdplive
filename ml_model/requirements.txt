@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+scikit-learn
+pandas
+numpy
+mlflow
+fastapi
+uvicorn
+pydantic

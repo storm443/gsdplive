@@ -1,0 +1,26 @@
+{
+  "model_name": "glucotrack",
+  "version": "v1",
+
+  "feature_names": ["Pregnancies", "Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI", "DiabetesPedigreeFunction", "Age"],
+
+  "feature_types": {
+    "Pregnancies": "numerical",
+    "Glucose": "numerical",
+    "BloodPressure": "numerical",
+    "SkinThickness": "numerical",
+    "Insulin": "numerical",
+    "BMI": "numerical",
+    "DiabetesPedigreeFunction": "numerical",
+    "Age": "numerical"
+
+  },
+
+
+  "target_labels": ["No Diabetes", "Diabetes"],
+
+  "risk_thresholds": {
+    "moderate": 0.45,
+    "high": 0.75
+  }
+}

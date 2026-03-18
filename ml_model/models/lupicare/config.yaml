@@ -1,0 +1,8 @@
+model_name: lupicare
+
+data:
+  path: data/processed/lupicare.csv
+  target: diabetes
+  manifest: data/manifest/lupicare.yaml
+
+seed: 42

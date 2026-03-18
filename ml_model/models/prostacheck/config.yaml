@@ -1,0 +1,9 @@
+model_name: prostacheck
+
+data:
+  path: data/processed/prostacheck.csv
+  target: diagnosis_result
+  manifest: data/manifest/prostacheck.yaml
+train:
+  model_type: logistic_regression
+  lr: 0.01

@@ -1,0 +1,57 @@
+{
+  "model_name": "hyperwatch",
+  "display_name": "Heart Disease Risk Assessment",
+  "version": "v3",
+  "trained_on": "Cleveland Heart Disease Dataset",
+
+  "feature_names": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+
+  "feature_types": {
+    "age": "float",
+    "sex": "categorical",
+    "cp": "float",
+    "trestbps": "float",
+    "chol": "float",
+    "fbs": "float",
+    "restecg": "float",
+    "thalach": "float",
+    "exang": "float",
+    "oldpeak": "float",
+    "slope": "float",
+    "ca": "float",
+    "thal": "float"
+  },
+
+  "categorical_values": {
+    "sex": ["Male", "Female"]
+  },
+
+  "encoders": {
+    "sex": {
+      "Male": 1,
+      "Female": 0
+    }
+  },
+
+  "target_labels": ["Low Heart Disease Risk", "High Heart Disease Risk"],
+
+  "risk_thresholds": {
+    "low": 0.30,
+    "moderate": 0.50,
+    "high": 0.80
+  }
+}

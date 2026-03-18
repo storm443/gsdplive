@@ -1,0 +1,44 @@
+dataset_name: hepataclear
+version: v2
+
+source:
+  type: public_dataset
+  url: local_upload
+  license: research_only
+
+modality: tabular
+
+rows: 589
+
+target:
+  column: Category
+  type: binary
+  description: hepatatisis classification label
+
+features:
+- id
+- Category
+- Age
+- Sex
+- ALB
+- ALP
+- ALT
+- AST
+- BIL
+- CHE
+- CHOL
+- CREA
+- GGT
+- PROT
+
+preprocessing:
+  scaling: standard_scaler
+  missing_value_strategy: drop_rows
+
+leakage_checks:
+  patient_level_split: false
+  time_split: false
+
+data_fingerprint:
+  expected_rows: 589
+  schema_version: 2

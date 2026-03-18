@@ -1,0 +1,511 @@
+// ─── GSDP Prisma Schema ─────────────────────────────────────
+// Genomic + Clinical Risk Intelligence Platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ──────────────────────────────────────────────────
+
+enum UserRole {
+  PLATFORM_ADMIN
+  ORG_ADMIN
+  CLINICIAN
+  RESEARCHER
+  ANALYST
+  VIEWER
+}
+
+enum UserStatus {
+  ACTIVE
+  INVITED
+  SUSPENDED
+}
+
+enum JobStatus {
+  QUEUED
+  RUNNING
+  SUCCEEDED
+  FAILED
+  CANCELED
+}
+
+enum ConsentStatus {
+  GRANTED
+  REVOKED
+  EXPIRED
+  PENDING
+}
+
+enum InferenceStatus {
+  OK
+  INSUFFICIENT_DATA
+  MODEL_UNAVAILABLE
+  ERROR
+}
+
+// ─── Organization & Users ───────────────────────────────────
+
+model Org {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  users          User[]
+  apiKeys        ApiKey[]
+  patients       Patient[]
+  cohorts        Cohort[]
+  fhirResources  FhirResource[]
+  jobs           Job[]
+  featureRuns    FeatureRun[]
+  riskInferences RiskInference[]
+  simulations    Simulation[]
+  reports        Report[]
+  auditEvents    AuditEvent[]
+
+  @@map("orgs")
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  orgId        String     @map("org_id") @db.Uuid
+  email        String     @unique
+  name         String
+  passwordHash String     @map("password_hash")
+  role         UserRole   @default(VIEWER)
+  status       UserStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  org          Org          @relation(fields: [orgId], references: [id])
+  auditEvents  AuditEvent[]
+  reportAccess ReportAccess[]
+
+  @@index([orgId])
+  @@map("users")
+}
+
+model ApiKey {
+  id        String   @id @default(uuid()) @db.Uuid
+  orgId     String   @map("org_id") @db.Uuid
+  name      String
+  keyHash   String   @unique @map("key_hash")
+  expiresAt DateTime? @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  org Org @relation(fields: [orgId], references: [id])
+
+  @@index([orgId])
+  @@map("api_keys")
+}
+
+// ─── Patients & Cohorts ─────────────────────────────────────
+
+model Patient {
+  id             String   @id @default(uuid()) @db.Uuid
+  orgId          String   @map("org_id") @db.Uuid
+  dob            DateTime @db.Date
+  sexAtBirth     String?  @map("sex_at_birth")
+  genderIdentity String?  @map("gender_identity")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  org             Org                 @relation(fields: [orgId], references: [id])
+  identifiers     PatientIdentifier[]
+  fhirResources   FhirResource[]
+  observations    Observation[]
+  conditions      Condition[]
+  medications     Medication[]
+  procedures      Procedure[]
+  cohortMembers   CohortMember[]
+  patientFeatures PatientFeature[]
+  riskInferences  RiskInference[]
+  simulations     Simulation[]
+  reports         Report[]
+  consents        Consent[]
+
+  @@index([orgId])
+  @@map("patients")
+}
+
+model PatientIdentifier {
+  id         String   @id @default(uuid()) @db.Uuid
+  patientId  String   @map("patient_id") @db.Uuid
+  system     String
+  valueHash  String   @map("value_hash")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  patient Patient @relation(fields: [patientId], references: [id])
+
+  @@unique([system, valueHash])
+  @@index([valueHash])
+  @@map("patient_identifiers")
+}
+model Cohort {
+  id           String   @id @default(uuid()) @db.Uuid
+  orgId        String   @map("org_id") @db.Uuid
+  name         String
+  criteriaJson Json     @map("criteria_json")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  org     Org            @relation(fields: [orgId], references: [id])
+  members CohortMember[]
+
+  @@index([orgId])
+  @@map("cohorts")
+}
+
+model CohortMember {
+  id        String   @id @default(uuid()) @db.Uuid
+  cohortId  String   @map("cohort_id") @db.Uuid
+  patientId String   @map("patient_id") @db.Uuid
+  addedAt   DateTime @default(now()) @map("added_at")
+
+  cohort  Cohort  @relation(fields: [cohortId], references: [id])
+  patient Patient @relation(fields: [patientId], references: [id])
+
+  @@unique([cohortId, patientId])
+  @@map("cohort_members")
+}
+
+// ─── FHIR Resources ────────────────────────────────────────
+
+model FhirResource {
+  id           String   @id @default(uuid()) @db.Uuid
+  orgId        String   @map("org_id") @db.Uuid
+  patientId    String   @map("patient_id") @db.Uuid
+  resourceType String   @map("resource_type")
+  resourceId   String   @map("resource_id")
+  rawJson      Json     @map("raw_json")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  org     Org     @relation(fields: [orgId], references: [id])
+  patient Patient @relation(fields: [patientId], references: [id])
+
+  @@index([orgId, patientId])
+  @@index([resourceType])
+  @@map("fhir_resources")
+}
+
+model Observation {
+  id         String    @id @default(uuid()) @db.Uuid
+  patientId  String    @map("patient_id") @db.Uuid
+  loincCode  String?   @map("loinc_code")
+  display    String?
+  valueNum   Float?    @map("value_num")
+  valueText  String?   @map("value_text")
+  unit       String?
+  effectiveAt DateTime? @map("effective_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  patient Patient @relation(fields: [patientId], references: [id])
+
+  @@index([patientId, loincCode])
+  @@map("observations")
+}
+
+model Condition {
+  id          String    @id @default(uuid()) @db.Uuid
+  patientId   String    @map("patient_id") @db.Uuid
+  snomedCode  String?   @map("snomed_code")
+  display     String?
+  onsetDate   DateTime? @map("onset_date")
+  abatementDate DateTime? @map("abatement_date")
+  status      String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  patient Patient @relation(fields: [patientId], references: [id])
+
+  @@index([patientId, snomedCode])
+  @@map("conditions")
+}
+
+model Medication {
+  id         String    @id @default(uuid()) @db.Uuid
+  patientId  String    @map("patient_id") @db.Uuid
+  rxnormCode String?   @map("rxnorm_code")
+  display    String?
+  status     String?
+  startDate  DateTime? @map("start_date")
+  endDate    DateTime? @map("end_date")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  patient Patient @relation(fields: [patientId], references: [id])
+
+  @@index([patientId, rxnormCode])
+  @@map("medications")
+}
+
+model Procedure {
+  id         String    @id @default(uuid()) @db.Uuid
+  patientId  String    @map("patient_id") @db.Uuid
+  cptCode    String?   @map("cpt_code")
+  snomedCode String?   @map("snomed_code")
+  display    String?
+  performedAt DateTime? @map("performed_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  patient Patient @relation(fields: [patientId], references: [id])
+
+  @@index([patientId])
+  @@map("procedures")
+}
+
+// ─── Jobs ───────────────────────────────────────────────────
+
+model Job {
+  id         String    @id @default(uuid()) @db.Uuid
+  orgId      String    @map("org_id") @db.Uuid
+  type       String
+  status     JobStatus @default(QUEUED)
+  progress   Int       @default(0)
+  inputJson  Json?     @map("input_json")
+  resultJson Json?     @map("result_json")
+  errorText  String?   @map("error_text")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  org Org @relation(fields: [orgId], references: [id])
+
+  @@index([orgId, status])
+  @@map("jobs")
+}
+
+// ─── Features ───────────────────────────────────────────────
+
+model FeatureDefinition {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique
+  version     String   @default("1.0")
+  loincCode   String?  @map("loinc_code")
+  computeRule String   @map("compute_rule")
+  unit        String?
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  patientFeatures PatientFeature[]
+
+  @@map("feature_definitions")
+}
+
+model PatientFeature {
+  id                  String   @id @default(uuid()) @db.Uuid
+  patientId           String   @map("patient_id") @db.Uuid
+  featureDefinitionId String   @map("feature_definition_id") @db.Uuid
+  featureRunId        String?  @map("feature_run_id") @db.Uuid
+  valueNum            Float?   @map("value_num")
+  valueText           String?  @map("value_text")
+  unit                String?
+  asOfTime            DateTime @map("as_of_time")
+  createdAt           DateTime @default(now()) @map("created_at")
+
+  patient           Patient           @relation(fields: [patientId], references: [id])
+  featureDefinition FeatureDefinition @relation(fields: [featureDefinitionId], references: [id])
+  featureRun        FeatureRun?       @relation(fields: [featureRunId], references: [id])
+
+  @@index([patientId, featureDefinitionId])
+  @@map("patient_features")
+}
+
+model FeatureRun {
+  id        String   @id @default(uuid()) @db.Uuid
+  orgId     String   @map("org_id") @db.Uuid
+  patientId String   @map("patient_id") @db.Uuid
+  status    JobStatus @default(QUEUED)
+  asOfTime  DateTime @map("as_of_time")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  org             Org              @relation(fields: [orgId], references: [id])
+  patientFeatures PatientFeature[]
+
+  @@index([orgId])
+  @@map("feature_runs")
+}
+
+// ─── Risk ───────────────────────────────────────────────────
+
+model RiskModel {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique
+  version     String
+  description String?
+  trainedOn   String?  @map("trained_on")
+  auroc       Float?
+  intendedUse String?  @map("intended_use")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  inferences RiskInference[]
+
+  @@map("risk_models")
+}
+
+model RiskInference {
+  id               String          @id @default(uuid()) @db.Uuid
+  orgId            String          @map("org_id") @db.Uuid
+  patientId        String          @map("patient_id") @db.Uuid
+  riskModelId      String          @map("risk_model_id") @db.Uuid
+  riskScore        Float           @map("risk_score")
+  ciLow            Float           @map("ci_low")
+  ciHigh           Float           @map("ci_high")
+  horizonDays      Int             @map("horizon_days")
+  calibrationBand  String?         @map("calibration_band")
+  status           InferenceStatus @default(OK)
+  missingFeatures  Json?           @map("missing_features")
+  asOfTime         DateTime        @map("as_of_time")
+  createdAt        DateTime        @default(now()) @map("created_at")
+
+  org        Org           @relation(fields: [orgId], references: [id])
+  patient    Patient       @relation(fields: [patientId], references: [id])
+  riskModel  RiskModel     @relation(fields: [riskModelId], references: [id])
+  drivers    RiskDriver[]
+  simulations Simulation[]
+
+  @@index([orgId, patientId])
+  @@map("risk_inferences")
+}
+
+model RiskDriver {
+  id              String @id @default(uuid()) @db.Uuid
+  inferenceId     String @map("inference_id") @db.Uuid
+  groupName       String @map("group_name")
+  feature         String
+  contribution    Float
+  direction       String
+  evidenceNote    String? @map("evidence_note")
+
+  inference RiskInference @relation(fields: [inferenceId], references: [id])
+
+  @@index([inferenceId])
+  @@map("risk_drivers")
+}
+
+// ─── Simulation ─────────────────────────────────────────────
+
+model InterventionLibrary {
+  id             String @id @default(uuid()) @db.Uuid
+  name           String @unique
+  category       String
+  evidenceGrade  String @map("evidence_grade")
+  effectSpecJson Json   @map("effect_spec_json")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("intervention_library")
+}
+
+model Simulation {
+  id                  String   @id @default(uuid()) @db.Uuid
+  orgId               String   @map("org_id") @db.Uuid
+  patientId           String   @map("patient_id") @db.Uuid
+  baselineInferenceId String   @map("baseline_inference_id") @db.Uuid
+  scenarioName        String   @map("scenario_name")
+  interventionsJson   Json     @map("interventions_json")
+  createdAt           DateTime @default(now()) @map("created_at")
+
+  org               Org              @relation(fields: [orgId], references: [id])
+  patient           Patient          @relation(fields: [patientId], references: [id])
+  baselineInference RiskInference    @relation(fields: [baselineInferenceId], references: [id])
+  points            SimulationPoint[]
+
+  @@index([orgId, patientId])
+  @@map("simulations")
+}
+
+model SimulationPoint {
+  id           String @id @default(uuid()) @db.Uuid
+  simulationId String @map("simulation_id") @db.Uuid
+  tMonth       Int    @map("t_month")
+  risk         Float
+  ciLow        Float  @map("ci_low")
+  ciHigh       Float  @map("ci_high")
+
+  simulation Simulation @relation(fields: [simulationId], references: [id])
+
+  @@index([simulationId])
+  @@map("simulation_points")
+}
+
+// ─── Reporting ──────────────────────────────────────────────
+
+model Report {
+  id           String   @id @default(uuid()) @db.Uuid
+  orgId        String   @map("org_id") @db.Uuid
+  patientId    String   @map("patient_id") @db.Uuid
+  template     String
+  storagePath  String   @map("storage_path")
+  signedUrl    String?  @map("signed_url")
+  urlExpiresAt DateTime? @map("url_expires_at")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  org        Org            @relation(fields: [orgId], references: [id])
+  patient    Patient        @relation(fields: [patientId], references: [id])
+  accesses   ReportAccess[]
+
+  @@index([orgId, patientId])
+  @@map("reports")
+}
+
+model ReportAccess {
+  id        String   @id @default(uuid()) @db.Uuid
+  reportId  String   @map("report_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  accessedAt DateTime @default(now()) @map("accessed_at")
+
+  report Report @relation(fields: [reportId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@index([reportId])
+  @@map("report_access")
+}
+
+// ─── Audit & Consent ────────────────────────────────────────
+
+model AuditEvent {
+  id           String   @id @default(uuid()) @db.Uuid
+  orgId        String?  @map("org_id") @db.Uuid
+  userId       String?  @map("user_id") @db.Uuid
+  action       String
+  targetType   String?  @map("target_type")
+  targetId     String?  @map("target_id")
+  metadataJson Json?    @map("metadata_json")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  org  Org?  @relation(fields: [orgId], references: [id])
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([orgId, createdAt])
+  @@index([userId])
+  @@map("audit_events")
+}
+
+model Consent {
+  id        String        @id @default(uuid()) @db.Uuid
+  patientId String        @map("patient_id") @db.Uuid
+  scope     String
+  status    ConsentStatus @default(PENDING)
+  grantedAt DateTime?     @map("granted_at")
+  expiresAt DateTime?     @map("expires_at")
+  revokedAt DateTime?     @map("revoked_at")
+  createdAt DateTime      @default(now()) @map("created_at")
+
+  patient Patient @relation(fields: [patientId], references: [id])
+
+  @@index([patientId])
+  @@map("consents")
+}
+model Prediction {
+  id          String   @id @default(uuid())
+  model       String
+  riskScore   Float
+  riskLevel   String
+  confidence  Float
+  createdAt   DateTime @default(now())
+}

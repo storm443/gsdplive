@@ -1,0 +1,22 @@
+demographics:
+  - age
+  - sex
+  - ethnicity
+
+labs:
+  - hemoglobin
+  - glucose
+  - systolic_bp
+  - psa
+  - bmi
+
+genomics:
+  - apoe4_status
+  - brca1_variant
+  - hbb_snp
+
+lifestyle:
+  - smoking_status
+  - alcohol_use
+  - activity_level
+  - diet_score

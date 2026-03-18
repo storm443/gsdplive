@@ -1,0 +1,23 @@
+artifact_path: file:///C:/Users/hp/Documents/auric-node-gsdp/mlruns/0/models/m-239794f7297f42bda106e076a6372cc6/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.6
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.8.0
+    skops_trusted_types: null
+mlflow_version: 3.9.0
+model_id: m-239794f7297f42bda106e076a6372cc6
+model_size_bytes: 1084
+model_uuid: m-239794f7297f42bda106e076a6372cc6
+prompts: null
+run_id: 8856b9bef58b4bcfaf758feae0ef29dd
+utc_time_created: '2026-02-18 07:27:00.842128'

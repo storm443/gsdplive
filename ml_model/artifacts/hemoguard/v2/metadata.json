@@ -1,0 +1,40 @@
+{
+  "model_name": "hemoguard",
+  "display_name": "Sickle Cell Risk Screening",
+  "version": "v2",
+  "trained_on": "Hematology Clinical Dataset",
+
+  "feature_names": [
+    "Gender",
+    "Hemoglobin",
+    "MCH",
+    "MCHC",
+    "MCV"
+  ],
+
+  "feature_types": {
+    "Gender": "categorical",
+    "Hemoglobin": "float",
+    "MCH": "float",
+    "MCHC": "float",
+    "MCV": "float"
+  },
+
+  "categorical_values": {
+    "Gender": ["Male", "Female"]
+  },
+
+  "encoders": {
+    "Gender": {
+      "Male": 0,
+      "Female": 1
+    }
+  },
+
+  "target_labels": ["Low Risk", "High Risk"],
+
+  "risk_thresholds": {
+    "moderate": 0.40,
+    "high": 0.70
+  }
+}

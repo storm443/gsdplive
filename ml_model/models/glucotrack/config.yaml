@@ -1,0 +1,9 @@
+model_name: glucotrack
+
+data:
+  path: data/processed/glucotrack.csv
+  target: Outcome
+  manifest: data/manifest/glucotrack.yaml
+
+train:
+  lr: 0.01

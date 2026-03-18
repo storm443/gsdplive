@@ -1,0 +1,31 @@
+dataset_name: glucotrack diabetes dataset
+source: Public dataset (diabetes dataset)
+rows: 769
+modality: tabular
+
+columns:
+  - Pregnancies
+  - Glucose
+  - BloodPressure
+  - SkinThickness
+  - Insulin
+  - BMI
+  - DiabetesPedigreeFunction
+  - Age
+  - Outcome
+
+target:
+  column: Outcome
+  definition: Binary classification indicating the presence of diabetes (1) or absence (0)
+
+preprocessing:
+  - Encode Gender
+  - Handle missing values
+  - Normalize numeric features if required
+
+split:
+  strategy: random
+  train: 0.7
+  val: 0.15
+  test: 0.15
+

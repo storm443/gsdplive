@@ -1,0 +1,70 @@
+{
+  "model_name": "immunoshield",
+  "version": "v1",  
+  "feature_names": [
+    "time",
+    "trt",
+    "age",
+    "wtkg",
+    "hemo",
+    "homo",
+    "drugs",
+    "karnof",
+    "oprior",
+    "z30",
+    "zprior",
+    "preanti",
+    "race",
+    "gender",
+    "str2",
+    "strat",
+    "symptom",
+    "treat",
+    "offtrt",
+    "cd40",
+    "cd420",
+    "cd80",
+    "cd820"
+  ],
+  "feature_types": {
+    "time": "float",
+    "trt": "float",
+    "age": "float",
+    "wtkg": "float",
+    "hemo": "float",
+    "homo": "float",
+    "drugs": "float",
+    "karnof": "float",
+    "oprior": "float",
+    "z30": "float",
+    "zprior": "float",
+    "preanti": "float",
+    "race": "float",
+    "gender": "categorical",
+    "str2": "float",
+    "strat": "float",
+    "symptom": "float", 
+    "treat": "float",
+    "offtrt": "float",
+    "cd40": "float",
+    "cd420": "float",
+    "cd80": "float",
+    "cd820": "float"
+  },
+  "categorical_values": {
+    "gender": ["Male", "Female"]
+  },
+
+  "encoders": {
+    "gender": {
+      "Male": 1,
+      "Female": 0
+    }
+  },
+  "target_labels": [
+    "Low Risk of Immunoshield Disease Progression",
+    "High Risk of Immunoshield Disease Progression"
+  ]
+}
+
+  

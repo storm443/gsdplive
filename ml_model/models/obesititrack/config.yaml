@@ -1,0 +1,9 @@
+model_name: obesititrack
+
+data:
+  path: data/processed/obesititrack.csv
+  target: obesity
+  manifest_path: data/manifest/obesititrack.yaml
+
+train:
+  lr: 0.01

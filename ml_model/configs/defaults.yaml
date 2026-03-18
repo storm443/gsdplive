@@ -1,0 +1,11 @@
+seed: 42
+
+data:
+  target: Result
+
+train:
+  model_type: logistic_regression
+  lr: 0.01
+
+eval:
+  metrics: [accuracy, f1]

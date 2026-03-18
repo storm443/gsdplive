@@ -1,0 +1,82 @@
+[
+    {
+        "probability": 0.08137110796499264,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.08109712245744108,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.010204678805871767,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.9941535339507803,
+        "risk_tier": "High Risk"
+    },
+    {
+        "probability": 0.01306628804189992,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.032978453997119316,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.10769492495754182,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.03410369973844301,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.13233565673672398,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.12228747585385512,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.1071805257801595,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.16547421229339448,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.13935745730754617,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.02134514895456753,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.047310970228631136,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.28632111909638236,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.020497536804504033,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.047073147569701226,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.02564168579244275,
+        "risk_tier": "Low Risk"
+    },
+    {
+        "probability": 0.9480416819768862,
+        "risk_tier": "High Risk"
+    }
+]

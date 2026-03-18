@@ -1,0 +1,40 @@
+dataset_name: infectiscan
+version: v2
+
+source:
+  type: public_dataset
+  url: local_upload
+  license: research_only
+
+modality: tabular
+
+rows: 599
+
+target:
+  column: sepsis
+  type: binary
+  description: Sepsis classification proxy for STI detection baseline
+
+features:
+  numeric:
+    - PRG
+    - PL
+    - PR
+    - SK
+    - TS
+    - M11
+    - BD2
+    - Age
+    - Insurance
+
+preprocessing:
+  scaling: standard_scaler
+  missing_value_strategy: drop_rows
+
+leakage_checks:
+  patient_level_split: false
+  time_split: false
+
+data_fingerprint:
+  expected_rows: 599
+  schema_version: 2

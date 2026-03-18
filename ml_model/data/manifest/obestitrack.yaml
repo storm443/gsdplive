@@ -1,0 +1,42 @@
+dataset_name: obesititrack
+version: v1
+
+source:
+  type: public_dataset
+  url: local_upload
+  license: public_research_use
+
+modality: tabular
+
+rows: 2112
+target:
+  column: NObeyesdad
+  type: multiclass
+  description: Obesity level classification
+
+features:
+  numeric:
+    - Age
+    - Height
+    - Weight
+  categorical:
+    - Gender
+    - family_history_with_overweight
+    - FAVC
+    - CAEC
+    - SMOKE
+    - CALC
+    - MTRANS
+
+preprocessing:
+  encoding: label_encoding
+  scaling: standard_scaler
+  missing_value_strategy: drop_rows
+
+leakage_checks:
+  patient_level_split: false
+  time_split: false
+
+data_fingerprint:
+  expected_rows: 2112
+  schema_version: 1

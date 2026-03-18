@@ -1,0 +1,46 @@
+dataset_name: immunoshield
+version: v1
+
+source:
+  type: public_dataset
+  url: local_upload
+  license: research_only
+
+modality: tabular
+
+rows: 2139
+
+target:
+  column: label
+  type: binary
+  description: HIV outcome classification
+
+features:
+  numeric:
+    - time
+    - age
+    - wtkg
+    - cd40
+    - cd420
+    - cd80
+    - cd820
+  categorical:
+    - trt
+    - hemo
+    - homo
+    - drugs
+    - race
+    - gender
+
+preprocessing:
+  encoding: binary_mapping
+  scaling: standard_scaler
+  missing_value_strategy: drop_rows
+
+leakage_checks:
+  patient_level_split: false
+  time_split: false
+
+data_fingerprint:
+  expected_rows: 2139
+  schema_version: 1

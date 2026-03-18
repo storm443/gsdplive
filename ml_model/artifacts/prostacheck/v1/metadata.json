@@ -1,0 +1,67 @@
+{
+  "model_name": "prostacheck",
+  "display_name": "Prostate Cancer Risk Screening",
+  "version": "v1",
+  "trained_on": "Clinical Biomarker Dataset",
+
+  "feature_names": [
+    "age",
+    "BMI",
+    "PSA_level",
+    "free_PSA_ratio",
+    "testosterone_level",
+    "alkaline_phosphatase",
+    "family_history",
+    "smoking_status",
+    "radius",
+    "texture",
+    "perimeter",
+    "area",
+    "smoothness",
+    "compactness",
+    "symmetry",
+    "fractal_dimension"
+  ],
+
+  "feature_types": {
+    "age": "float",
+    "BMI": "float",
+    "PSA_level": "float",
+    "free_PSA_ratio": "float",
+    "testosterone_level": "float",
+    "alkaline_phosphatase": "float",
+    "family_history": "categorical",
+    "smoking_status": "categorical",
+    "radius": "float",
+    "texture": "float",
+    "perimeter": "float",
+    "area": "float",
+    "smoothness": "float",
+    "compactness": "float",
+    "symmetry": "float",
+    "fractal_dimension": "float"
+  },
+
+  "categorical_values": {
+    "family_history": ["No", "Yes"],
+    "smoking_status": ["Non-Smoker", "Smoker"]
+  },
+
+  "encoders": {
+    "family_history": {
+      "No": 0,
+      "Yes": 1
+    },
+    "smoking_status": {
+      "Non-Smoker": 0,
+      "Smoker": 1
+    }
+  },
+
+  "target_labels": ["Low Cancer Risk", "High Cancer Risk"],
+
+  "risk_thresholds": {
+    "moderate": 0.45,
+    "high": 0.75
+  }
+}

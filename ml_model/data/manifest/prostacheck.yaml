@@ -1,0 +1,47 @@
+dataset_name: prostacheck
+version: v1
+
+source:
+  type: public_dataset
+  url: local_upload
+  license: public_research_use
+
+modality: tabular
+
+rows: 2000
+target:
+  column: diagnosis_result
+  type: binary
+  description: Obesity level classification
+
+features:
+  numeric:
+    - age
+    - BMI
+    - PSA_level
+    - free_PSA_ratio
+    - testosterone_level
+    - alkaline_phosphatase
+    - family_history
+    - smoking_status
+    - radius
+    - texture
+    - perimeter
+    - area
+    - smoothness
+    - compactness
+    - symmetry
+    - fractal_dimension
+
+preprocessing:
+  encoding: label_encoding
+  scaling: standard_scaler
+  missing_value_strategy: drop_rows
+
+leakage_checks:
+  patient_level_split: false
+  time_split: false
+
+data_fingerprint:
+  expected_rows: 2000
+  schema_version: 1

@@ -1,0 +1,9 @@
+model_name: hepataclear
+
+data:
+  path: data/processed/hepataclear.csv
+  target: Category
+  manifest: data/manifest/hepataclear.yaml
+
+train:
+  model_type: logistic_regression

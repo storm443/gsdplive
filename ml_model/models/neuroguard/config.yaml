@@ -1,0 +1,8 @@
+model_name: neuroguard
+
+data:
+  path: data/processed/neuroguard.csv
+  target: parkinsons
+  manifest: data/manifest/neuroguard.yaml
+
+seed: 42

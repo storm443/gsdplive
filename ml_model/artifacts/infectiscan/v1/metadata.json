@@ -1,0 +1,32 @@
+{
+  "model_name": "infectiscan",
+  "display_name": "Sepsis Risk Assessment",
+  "version": "v1",
+  "task_type": "binary_classification",
+  "feature_names": [
+    "PRG",
+    "PL",
+    "PR",
+    "SK",
+    "TS",
+    "M11",
+    "BD2",
+    "Age",
+    "Insurance"
+   ],
+   "feature_types": {
+    "PRG": "float",
+    "PL": "float",
+    "PR": "float",
+    "SK": "float",
+    "TS": "float",
+    "M11": "float",
+    "BD2": "float",
+    "Age": "float",
+    "Insurance": "float"
+    },
+  "target_labels": [
+    "Low Risk of Sepsis",
+    "High Risk of Sepsis"
+  ]
+}

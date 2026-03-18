@@ -1,0 +1,42 @@
+dataset_name: mammoscan
+version: v2
+
+source:
+  type: public_dataset
+  url: local_upload
+  license: research_only
+
+modality: tabular
+
+rows: 570
+
+target:
+  column: diagnosis
+  type: binary
+  description: breast cancer diagnosis 
+
+columns:
+- diagnosis
+- radius_mean 
+- texture_mean
+- perimeter_mean
+- area_mean
+- smoothness_mean
+- compactness_mean
+- concavity_mean 
+- concave points_mean
+- symmetry_mean
+- fractal_dimension_worst
+
+preprocessing:
+  encoding: binary_mapping
+  scaling: standard_scaler
+  missing_value_strategy: drop_rows
+
+leakage_checks:
+  patient_level_split: false
+  time_split: false
+
+data_fingerprint:
+  expected_rows: 569
+  schema_version: 2

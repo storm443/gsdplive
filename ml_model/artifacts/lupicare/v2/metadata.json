@@ -1,0 +1,53 @@
+{
+  "model_name": "lupicare",
+  "version": "v1",
+
+  "feature_names": [
+    "gender",
+    "age",
+    "race:AfricanAmerican",
+    "race:Asian",
+    "race:Caucasian",
+    "race:Hispanic",
+    "race:Other",
+    "hypertension",
+    "heart_disease",
+    "smoking_history",
+    "bmi",
+    "hbA1c_level",
+    "blood_glucose_level"
+  ],
+
+  "feature_types": {
+    "gender": "categorical",
+    "age": "float",
+    "race:AfricanAmerican": "float",
+    "race:Asian": "float",
+    "race:Caucasian": "float",
+    "race:Hispanic": "float",
+    "race:Other": "float",
+    "hypertension": "float",
+    "heart_disease": "float",
+    "smoking_history": "float",
+    "bmi": "float",
+    "hbA1c_level": "float",
+    "blood_glucose_level": "float"
+
+  },
+
+  "categorical_values": {
+    "gender": ["Male", "Female"]
+  },
+
+  "encoders": {
+    "gender": {
+      "Male": 0,
+      "Female": 1
+    }
+  },
+
+  "target_labels": [
+    "Low Risk of Lupus",
+    "High Risk of Lupus"
+  ]
+}

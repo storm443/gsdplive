@@ -1,0 +1,34 @@
+dataset_name: thalguard thalassemia dataset
+source: Public dataset (thalassemia classification)
+rows: 13025
+modality: tabular
+target: 
+  column: Diagnosis
+  type: binary
+  Description: Thalassemia diagnosis (Thalassemia or Normal)
+features:
+  - Age
+  - Gender
+  - HbA0
+  - HbA2
+  - HbF
+  - S-Window
+  - RBC
+  - HB
+  - MCV
+  - MCH
+  - MCHC
+  - RDWcv
+preprocessing:
+  encoding: label_encoding
+  scaling: standard_scaler
+  missing_value_strategy: drop_rows
+
+leakage_checks:
+  patient_level_split: false
+  time_split: false
+
+data_fingerprint:
+  expected_rows: 13025
+  schema_version: 1
+

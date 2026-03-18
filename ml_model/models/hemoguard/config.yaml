@@ -1,0 +1,8 @@
+model_name: hemoguard
+data:
+  path: data/processed/hemoguard.csv
+  target: Result
+  model: hemoguard
+  manifest: data/manifest/hemoguard.yaml
+train:
+  lr: 0.01

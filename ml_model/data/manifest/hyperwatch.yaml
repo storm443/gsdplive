@@ -1,0 +1,35 @@
+dataset_name: HyperWatch
+description: A dataset for classifying patients based on blood test results.
+rows: 1025
+modality: tabular
+target: 
+  column: target
+  type: binary
+  Description: Indicates the presence (1) or absence (0) of a certain condition based on blood test results.
+features:
+- age
+- sex
+- cp
+- trestbps
+- chol
+- fbs
+- restecg
+- thalach
+- exang
+- oldpeak
+- slope
+- ca
+- thal
+- target
+preprocessing:
+  encoding: label_encoding
+  scaling: standard_scaler
+  missing_value_strategy: drop_rows
+
+leakage_checks:
+  patient_level_split: false
+  time_split: false
+
+data_fingerprint:
+  expected_rows: 1025
+  schema_version: 1

@@ -1,0 +1,7 @@
+model_name: infectiscan
+
+data:
+  path: data/processed/infectiscan.csv
+  target: sepsis
+  manifest: data/manifest/infectiscan.yaml
+seed: 42

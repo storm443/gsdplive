@@ -1,0 +1,6 @@
+model_name: hyperwatch
+
+data:
+  path: data/processed/hyperwatch.csv
+  target: target
+  manifest: data/manifest/hyperwatch.yaml

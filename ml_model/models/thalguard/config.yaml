@@ -1,0 +1,8 @@
+model_name: thalguard
+
+data:
+  path: data/processed/thalguard.csv
+  target: Diagnosis
+  manifest: data/manifest/thalguard.yaml
+train:
+  lr: 0.01

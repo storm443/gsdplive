@@ -1,0 +1,55 @@
+{
+  "model_name": "hepataclear",
+  "display_name": "Liver Disease Risk Assessment",
+  "version": "v1",
+  "trained_on": "UCI Liver Disorder Dataset",
+
+  "feature_names": [
+    "id",
+    "Age",
+    "Sex",
+    "ALB",
+    "ALP",
+    "ALT",
+    "AST",
+    "BIL",
+    "CHE",
+    "CHOL",
+    "CREA",
+    "GGT",
+    "PROT"
+  ],
+
+  "feature_types": {
+    "Age": "float",
+    "Sex": "categorical",
+    "ALB": "float",
+    "ALP": "float",
+    "ALT": "float",
+    "AST": "float",
+    "BIL": "float",
+    "CHE": "float",
+    "CHOL": "float",
+    "CREA": "float",
+    "GGT": "float",
+    "PROT": "float"
+  },
+
+  "categorical_values": {
+    "Sex": ["Male", "Female"]
+  },
+
+  "encoders": {
+    "Sex": {
+      "Male": 0,
+      "Female": 1
+    }
+  },
+
+  "target_labels": ["Low Liver Disease Risk", "High Liver Disease Risk"],
+
+  "risk_thresholds": {
+    "moderate": 0.45,
+    "high": 0.75
+  }
+}

@@ -1,0 +1,118 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:14
+    container_name: gsdp_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gsdp
+      POSTGRES_USER: gsdp
+      POSTGRES_PASSWORD: gsdp_secret
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - gsdp_network
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U gsdp']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: gsdp_redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    networks:
+      - gsdp_network
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  neo4j:
+    image: neo4j:5
+    container_name: gsdp_neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/gsdp_secret
+    ports:
+      - '7474:7474'
+      - '7687:7687'
+    volumes:
+      - neo4j_data:/data
+    networks:
+      - gsdp_network
+    healthcheck:
+      test: ['CMD', 'neo4j', 'status']
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  minio:
+    image: minio/minio
+    container_name: gsdp_minio
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: gsdp
+      MINIO_ROOT_PASSWORD: gsdp_secret
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    networks:
+      - gsdp_network
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:9000/minio/health/live']
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus
+    container_name: gsdp_prometheus
+    restart: unless-stopped
+    ports:
+      - '9090:9090'
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    networks:
+      - gsdp_network
+
+  grafana:
+    image: grafana/grafana
+    container_name: gsdp_grafana
+    restart: unless-stopped
+    ports:
+      - '3001:3000'
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: gsdp_secret
+    networks:
+      - gsdp_network
+    depends_on:
+      - prometheus
+
+volumes:
+  postgres_data:
+  redis_data:
+  neo4j_data:
+  minio_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  gsdp_network:
+    driver: bridge

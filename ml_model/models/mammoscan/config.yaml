@@ -1,0 +1,9 @@
+model_name: mammoscan
+
+data:
+  path: data/processed/mammoscan.csv
+  target: diagnosis
+  manifest: data/manifest/mammoscan.yaml
+
+train:
+  lr: 0.01

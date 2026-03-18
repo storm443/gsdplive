@@ -1,0 +1,8 @@
+model_name: immunoshield
+
+data:
+  path: data/processed/immunoshield.csv
+  target: label
+  manifest: data/manifest/immunoshield.yaml
+train:
+  model_type: logistic_regression
